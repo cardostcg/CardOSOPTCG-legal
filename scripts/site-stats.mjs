@@ -30,9 +30,15 @@ export const GAMES = {
   RB:  { order: 4, name: 'Riftbound', long: 'Riftbound',            seg: 'rb',  logo: 'Riftbound: League of Legends' },
   PW:  { order: 5, name: 'Palworld',  long: 'Palworld',             seg: 'pw',  logo: 'Palworld' },
   DM:  { order: 6, name: 'Digimon',   long: 'Digimon',              seg: 'dm',  logo: 'Digimon Card Game' },
+  // No logo image on the site for these yet: logo null keeps them out of the logo strip rule.
+  LC:  { order: 7, name: 'Lorcana',     long: 'Disney Lorcana',                 seg: 'lc',  logo: null },
+  PKM: { order: 8, name: 'Pokémon',     long: 'Pokémon',                        seg: 'pkm', logo: null },
+  YGO: { order: 9, name: 'Yu-Gi-Oh!',   long: 'Yu-Gi-Oh!',                      seg: 'ygo', logo: null },
+  UA:  { order: 10, name: 'Union Arena', long: 'Union Arena',                   seg: 'ua',  logo: null },
+  DB:  { order: 11, name: 'Dragon Ball', long: 'Dragon Ball Super Fusion World', seg: 'db',  logo: null },
 };
 
-const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const isCount = (v) => Number.isInteger(v) && v > 0;
@@ -123,7 +129,7 @@ function liveRows() {
 
 const NAMES = Object.values(GAMES).map((g) => esc(g.name)).join('|');
 const LONGS = Object.values(GAMES).map((g) => esc(g.long)).join('|');
-const LOGOS = Object.values(GAMES).map((g) => esc(g.logo)).join('|');
+const LOGOS = Object.values(GAMES).filter((g) => g.logo).map((g) => esc(g.logo)).join('|');
 
 function listWords(names) {
   if (names.length < 2) return names.join('');
@@ -154,11 +160,11 @@ function indexRules(s) {
       re: new RegExp(`the (?:${NAMES})(?:, (?:${NAMES}))*,? and (?:${NAMES}) portfolio tracker`, 'g'),
       to: () => `the ${listWords(brand)} portfolio tracker` },
     { what: 'cards, sets, price points', n: 5,
-      re: /[\d,]+ cards, \d+ sets, [\d.]+M\+ price points/g,
-      to: () => `${fmt(s.cards)} cards, ${s.sets} sets, ${pointsLabel(s.price_points)} price points` },
+      re: /[\d,]+ cards, [\d,]+ sets, [\d.]+M\+ price points/g,
+      to: () => `${fmt(s.cards)} cards, ${fmt(s.sets)} sets, ${pointsLabel(s.price_points)} price points` },
     { what: 'cards across games and sets', n: 2,
-      re: /[\d,]+ cards across \d+ games and \d+ sets, including promos and starter decks, with [\d.]+M\+ price points/g,
-      to: () => `${fmt(s.cards)} cards across ${s.games} games and ${s.sets} sets, including promos and starter decks, with ${pointsLabel(s.price_points)} price points` },
+      re: /[\d,]+ cards across \d+ games and [\d,]+ sets, including promos and starter decks, with [\d.]+M\+ price points/g,
+      to: () => `${fmt(s.cards)} cards across ${s.games} games and ${fmt(s.sets)} sets, including promos and starter decks, with ${pointsLabel(s.price_points)} price points` },
     { what: 'per-game counts', n: 2,
       re: new RegExp(`(?:(?:${NAMES}) [\\d,]+, )+as of [A-Z][a-z]{2} \\d{1,2}, \\d{4}`, 'g'),
       to: () => `${perGame}, as of ${shortDate(s.as_of)}` },
@@ -177,7 +183,7 @@ function indexRules(s) {
     { what: 'readout games', n: 1,
       re: /data-n="\d+">\d+<\/div><div class="small">Games · [^<]*<\/div>/g,
       to: () => `data-n="${s.games}">${s.games}</div><div class="small">Games · ${soon.length ? `${soon.map((g) => GAMES[g.game].name).join(', ')} next` : 'all live'}</div>` },
-    { what: 'game logos', n: Object.keys(GAMES).length,
+    { what: 'game logos', n: Object.values(GAMES).filter((g) => g.logo).length,
       re: new RegExp(`alt="(${LOGOS}) logo" /><span class="st(?: live)?">(?:Live|Prices soon)</span>`, 'g'),
       to: (_m, logo) => {
         const code = Object.keys(GAMES).find((k) => GAMES[k].logo === logo);
