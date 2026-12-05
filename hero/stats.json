@@ -1,16 +1,16 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "source": "hero.stats_v",
   "cards": 136811,
   "sets": 1060,
   "games": 11,
-  "price_points": 2414269,
+  "price_points": 2518455,
   "by_game": [
     {
       "game": "YGO",
       "cards": 60591,
       "sets": 594,
-      "priced": 58653,
+      "priced": 58650,
       "live": true
     },
     {
@@ -24,7 +24,7 @@
       "game": "DM",
       "cards": 9391,
       "sets": 101,
-      "priced": 9126,
+      "priced": 9133,
       "live": true
     },
     {
@@ -38,7 +38,7 @@
       "game": "UA",
       "cards": 7203,
       "sets": 81,
-      "priced": 7017,
+      "priced": 7015,
       "live": true
     },
     {
@@ -52,14 +52,14 @@
       "game": "OP",
       "cards": 6222,
       "sets": 67,
-      "priced": 6033,
+      "priced": 6036,
       "live": true
     },
     {
       "game": "DB",
       "cards": 4050,
       "sets": 49,
-      "priced": 3938,
+      "priced": 3927,
       "live": true
     },
     {
