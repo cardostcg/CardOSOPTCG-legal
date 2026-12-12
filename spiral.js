@@ -36,7 +36,7 @@
     }
   };
   var MAT = { op: '#F99D1B', rb: '#4E1D4C', pw: '#064F6E' };
-  var EST = 'Estimates are tagged Est.';
+  var EST = 'Estimates are labeled Market value.';
   var DUR = 90000;
   var P = 1200;
   var RATIO = 88 / 63;
@@ -123,7 +123,7 @@
       price: priced ? c.price : null,
       move: move,
       series: series.length > 1 ? series : null,
-      date: priced && age > 10 ? 'Est. as of ' + usDate(c.as_of) : ''
+      date: priced && age > 10 ? 'Market value as of ' + usDate(c.as_of) : ''
     };
   }
   function ageDays(iso) {
@@ -248,7 +248,7 @@
   function pillParts(c) {
     var v = priceView(c);
     if (v.price == null) return null;
-    var parts = { price: 'Est. ' + money(v.price), move: '', cls: '' };
+    var parts = { price: 'Market value ' + money(v.price), move: '', cls: '' };
     if (v.move != null && Math.abs(v.move) >= 0.05) {
       parts.move = (v.move > 0 ? '▲ ' : '▼ ') + Math.abs(v.move).toFixed(1) + '%';
       parts.cls = v.move > 0 ? 'is-up' : 'is-down';
@@ -814,7 +814,7 @@
       btn.type = 'button';
       btn.className = 'sp-btn';
       var shown = priceView(c).price;
-      btn.setAttribute('aria-label', g.label + ', ' + c.name + ', ' + c.card_id + (shown != null ? ', Est. ' + money(shown) : ''));
+      btn.setAttribute('aria-label', g.label + ', ' + c.name + ', ' + c.card_id + (shown != null ? ', market value ' + money(shown) : ''));
       var tilt = document.createElement('span');
       tilt.className = 'sp-tilt';
       tilt.style.transform = 'rotateZ(' + c.roll.toFixed(2) + 'deg) rotateX(' + c.pitch.toFixed(2) + 'deg)';
