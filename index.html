@@ -131,7 +131,7 @@
           "CSV import",
           "CSV export (Pro)",
           "Price history, updated daily",
-          "Editable price overrides with Est. label",
+          "Editable price overrides with Market value label",
           "Price verification via TCGPlayer and eBay links",
           "Web app at app.cardostcg.com"
         ],
@@ -182,7 +182,7 @@
             "name": "Is there an app to track One Piece TCG profit and cost basis?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. CardOS TCG: Portfolio Tracker puts a cost on each card using FIFO lots. When you sell, you get the actual gain or loss. Estimates are tagged Est. You can type your own price. Links to TCGPlayer and eBay. Core P&L is free."
+              "text": "Yes. CardOS TCG: Portfolio Tracker puts a cost on each card using FIFO lots. When you sell, you get the actual gain or loss. Estimates are labeled Market value. You can type your own price. Links to TCGPlayer and eBay. Core P&L is free."
             }
           },
           {
@@ -230,7 +230,7 @@
             "name": "How often are prices updated?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Prices update daily. You can type your own price anytime. Estimates are tagged Est."
+              "text": "Prices update daily. You can type your own price anytime. Estimates are labeled Market value."
             }
           },
           {
@@ -740,9 +740,9 @@
         </div>
         <p class="spiral-hint" id="spiral-hint">Drag to spin. Tap a card to see its price move.</p>
       </div>
-      <span class="ov ov-tl" aria-hidden="true">Price history // Est.</span>
+      <span class="ov ov-tl" aria-hidden="true">Price history // Market value</span>
       <ul class="ov ov-bl" aria-label="Price history spec">
-        <li class="dot">Every price tagged Est.</li>
+        <li class="dot">Every price labeled Market value.</li>
         <li>· History builds daily</li>
       </ul>
       <span class="ov ov-br" aria-hidden="true">Interaction // [hover] phase shift</span>
@@ -772,8 +772,8 @@
             <h2 id="sp-title"></h2>
             <p class="sp-sub" id="sp-sub"></p>
             <div class="sp-tiles" id="sp-tiles">
-              <div class="sp-tile"><span class="small">Est. price</span><strong class="sp-num" id="sp-price">N/A</strong><span class="sp-asof" id="sp-asof" hidden></span></div>
-              <div class="sp-tile"><span class="small">Est. 30 day move</span><strong class="sp-num" id="sp-move">N/A</strong></div>
+              <div class="sp-tile"><span class="small">Market value</span><strong class="sp-num" id="sp-price">N/A</strong><span class="sp-asof" id="sp-asof" hidden></span></div>
+              <div class="sp-tile"><span class="small">30 day market move</span><strong class="sp-num" id="sp-move">N/A</strong></div>
             </div>
             <div class="sp-trend" id="sp-trend" aria-hidden="true"><span class="sp-trend-lab">30D</span><span class="sp-trend-plot"><svg id="sp-spark" viewBox="0 0 300 40" preserveAspectRatio="none"></svg><span class="sp-trend-dot" id="sp-spark-dot"></span></span></div>
             <p class="sp-meta" id="sp-meta"></p>
@@ -836,7 +836,7 @@
             <li><i class="d d-pw"></i>Palworld<b>456</b><span class="st live">Live</span></li>
           </ul>
         </div>
-        <p class="tm">Catalog readout as of Dec 9, 2026. Test users excluded. Every price tagged Est. Game names and logos are trademarks of their respective owners. No affiliation or endorsement implied.</p>
+        <p class="tm">Catalog readout as of Dec 9, 2026. Test users excluded. Every price labeled Market value. Game names and logos are trademarks of their respective owners. No affiliation or endorsement implied.</p>
       </div>
     </section>
 
@@ -856,9 +856,9 @@
       <div class="wrap">
         <span class="label">SEC_04 // Chase binder</span>
         <h2 id="binder-h">Your chase cards, filed like assets.</h2>
-        <p class="muted">Open it. Every sleeve carries a set code and an Est. price. No price on file shows N/A, never $0.00.</p>
+        <p class="muted">Open it. Every sleeve carries a set code and a market value. No price on file shows N/A, never $0.00.</p>
         <div class="bn brk" id="bn" data-cover="onyx">
-          <span class="ov bn-ov-l" aria-hidden="true">Chase binder // Est.</span>
+          <span class="ov bn-ov-l" aria-hidden="true">Chase binder // Market value</span>
           <span class="ov bn-ov-r" aria-hidden="true"><span class="bn-hov">[hover]</span><span class="bn-tap">[tap]</span> open</span>
           <div class="bn-stage">
             <span class="bn-back" aria-hidden="true"></span>
@@ -866,24 +866,24 @@
             <span class="bn-tab" aria-hidden="true"></span>
             <div id="bn-cards">
             <ul class="bn-set" data-set="onyx" aria-label="Mixed chase cards">
-              <li class="bn-card" style="--i:0"><span class="bn-sleeve"><img src="/binder/ebp01-025.webp" width="400" height="558" loading="lazy" decoding="async" alt="Chillet, Dragon Whisperer. Palworld EBP01-025" /></span><span class="bn-tag"><span>EBP01-025</span><span class="bn-sep"> · </span><span>Est. $646.40</span></span></li>
-              <li class="bn-card" style="--i:1"><span class="bn-sleeve"><img src="/binder/ogn-303.webp" width="400" height="558" loading="lazy" decoding="async" alt="Ahri, Nine-Tailed Fox, signature. Riftbound OGN-303" /></span><span class="bn-tag"><span>OGN-303</span><span class="bn-sep"> · </span><span>Est. $3,711.35</span></span></li>
-              <li class="bn-card" style="--i:2"><span class="bn-sleeve"><img src="/binder/eb04-061.webp" width="400" height="558" loading="lazy" decoding="async" alt="Monkey.D.Luffy SP. One Piece EB04-061" /></span><span class="bn-tag"><span>EB04-061</span><span class="bn-sep"> · </span><span>Est. $24,995.95</span></span></li>
+              <li class="bn-card" style="--i:0"><span class="bn-sleeve"><img src="/binder/ebp01-025.webp" width="400" height="558" loading="lazy" decoding="async" alt="Chillet, Dragon Whisperer. Palworld EBP01-025" /></span><span class="bn-tag"><span>EBP01-025</span><span class="bn-sep"> · </span><span>Market value $646.40</span></span></li>
+              <li class="bn-card" style="--i:1"><span class="bn-sleeve"><img src="/binder/ogn-303.webp" width="400" height="558" loading="lazy" decoding="async" alt="Ahri, Nine-Tailed Fox, signature. Riftbound OGN-303" /></span><span class="bn-tag"><span>OGN-303</span><span class="bn-sep"> · </span><span>Market value $3,711.35</span></span></li>
+              <li class="bn-card" style="--i:2"><span class="bn-sleeve"><img src="/binder/eb04-061.webp" width="400" height="558" loading="lazy" decoding="async" alt="Monkey.D.Luffy SP. One Piece EB04-061" /></span><span class="bn-tag"><span>EB04-061</span><span class="bn-sep"> · </span><span>Market value $24,995.95</span></span></li>
             </ul>
             <ul class="bn-set" data-set="op" aria-label="One Piece chase cards">
-              <li class="bn-card" style="--i:0"><span class="bn-sleeve"><img src="/binder/st01-012.webp" width="400" height="558" loading="lazy" decoding="async" alt="Monkey.D.Luffy, gold-stamped signature. One Piece ST01-012" /></span><span class="bn-tag"><span>ST01-012</span><span class="bn-sep"> · </span><span>Est. $3,282.21</span></span></li>
-              <li class="bn-card" style="--i:1"><span class="bn-sleeve"><img src="/binder/op05-119.webp" width="400" height="558" loading="lazy" decoding="async" alt="Monkey.D.Luffy SP Gold. One Piece OP05-119" /></span><span class="bn-tag"><span>OP05-119</span><span class="bn-sep"> · </span><span>Est. $13,000.00</span></span></li>
-              <li class="bn-card" style="--i:2"><span class="bn-sleeve"><img src="/binder/eb04-061.webp" width="400" height="558" loading="lazy" decoding="async" alt="Monkey.D.Luffy SP. One Piece EB04-061" /></span><span class="bn-tag"><span>EB04-061</span><span class="bn-sep"> · </span><span>Est. $24,995.95</span></span></li>
+              <li class="bn-card" style="--i:0"><span class="bn-sleeve"><img src="/binder/st01-012.webp" width="400" height="558" loading="lazy" decoding="async" alt="Monkey.D.Luffy, gold-stamped signature. One Piece ST01-012" /></span><span class="bn-tag"><span>ST01-012</span><span class="bn-sep"> · </span><span>Market value $3,282.21</span></span></li>
+              <li class="bn-card" style="--i:1"><span class="bn-sleeve"><img src="/binder/op05-119.webp" width="400" height="558" loading="lazy" decoding="async" alt="Monkey.D.Luffy SP Gold. One Piece OP05-119" /></span><span class="bn-tag"><span>OP05-119</span><span class="bn-sep"> · </span><span>Market value $13,000.00</span></span></li>
+              <li class="bn-card" style="--i:2"><span class="bn-sleeve"><img src="/binder/eb04-061.webp" width="400" height="558" loading="lazy" decoding="async" alt="Monkey.D.Luffy SP. One Piece EB04-061" /></span><span class="bn-tag"><span>EB04-061</span><span class="bn-sep"> · </span><span>Market value $24,995.95</span></span></li>
             </ul>
             <ul class="bn-set" data-set="rb" aria-label="Riftbound chase cards">
-              <li class="bn-card" style="--i:0"><span class="bn-sleeve"><img src="/binder/ogn-299.webp" width="400" height="558" loading="lazy" decoding="async" alt="Kai'Sa, Daughter of the Void, signature. Riftbound OGN-299" /></span><span class="bn-tag"><span>OGN-299</span><span class="bn-sep"> · </span><span>Est. $3,114.31</span></span></li>
-              <li class="bn-card" style="--i:1"><span class="bn-sleeve"><img src="/binder/ven-189.webp" width="400" height="558" loading="lazy" decoding="async" alt="Akali, Rogue Assassin, signature. Riftbound VEN-189" /></span><span class="bn-tag"><span>VEN-189</span><span class="bn-sep"> · </span><span>Est. $3,229.71</span></span></li>
-              <li class="bn-card" style="--i:2"><span class="bn-sleeve"><img src="/binder/sfd-227.webp" width="400" height="558" loading="lazy" decoding="async" alt="Ahri, Inquisitive, signature. Riftbound SFD-227" /></span><span class="bn-tag"><span>SFD-227</span><span class="bn-sep"> · </span><span>Est. $3,390.69</span></span></li>
+              <li class="bn-card" style="--i:0"><span class="bn-sleeve"><img src="/binder/ogn-299.webp" width="400" height="558" loading="lazy" decoding="async" alt="Kai'Sa, Daughter of the Void, signature. Riftbound OGN-299" /></span><span class="bn-tag"><span>OGN-299</span><span class="bn-sep"> · </span><span>Market value $3,114.31</span></span></li>
+              <li class="bn-card" style="--i:1"><span class="bn-sleeve"><img src="/binder/ven-189.webp" width="400" height="558" loading="lazy" decoding="async" alt="Akali, Rogue Assassin, signature. Riftbound VEN-189" /></span><span class="bn-tag"><span>VEN-189</span><span class="bn-sep"> · </span><span>Market value $3,229.71</span></span></li>
+              <li class="bn-card" style="--i:2"><span class="bn-sleeve"><img src="/binder/sfd-227.webp" width="400" height="558" loading="lazy" decoding="async" alt="Ahri, Inquisitive, signature. Riftbound SFD-227" /></span><span class="bn-tag"><span>SFD-227</span><span class="bn-sep"> · </span><span>Market value $3,390.69</span></span></li>
             </ul>
             <ul class="bn-set" data-set="pw" aria-label="Palworld chase cards">
-              <li class="bn-card" style="--i:0"><span class="bn-sleeve"><img src="/binder/ebp01-001.webp" width="400" height="558" loading="lazy" decoding="async" alt="Jormuntide Ignis, Savage Lava Dragon. Palworld EBP01-001" /></span><span class="bn-tag"><span>EBP01-001</span><span class="bn-sep"> · </span><span>Est. $393.96</span></span></li>
-              <li class="bn-card" style="--i:1"><span class="bn-sleeve"><img src="/binder/ebp01-049.webp" width="400" height="558" loading="lazy" decoding="async" alt="Lyleen, Blessing of the Goddess. Palworld EBP01-049" /></span><span class="bn-tag"><span>EBP01-049</span><span class="bn-sep"> · </span><span>Est. $447.46</span></span></li>
-              <li class="bn-card" style="--i:2"><span class="bn-sleeve"><img src="/binder/ebp01-025.webp" width="400" height="558" loading="lazy" decoding="async" alt="Chillet, Dragon Whisperer. Palworld EBP01-025" /></span><span class="bn-tag"><span>EBP01-025</span><span class="bn-sep"> · </span><span>Est. $646.40</span></span></li>
+              <li class="bn-card" style="--i:0"><span class="bn-sleeve"><img src="/binder/ebp01-001.webp" width="400" height="558" loading="lazy" decoding="async" alt="Jormuntide Ignis, Savage Lava Dragon. Palworld EBP01-001" /></span><span class="bn-tag"><span>EBP01-001</span><span class="bn-sep"> · </span><span>Market value $393.96</span></span></li>
+              <li class="bn-card" style="--i:1"><span class="bn-sleeve"><img src="/binder/ebp01-049.webp" width="400" height="558" loading="lazy" decoding="async" alt="Lyleen, Blessing of the Goddess. Palworld EBP01-049" /></span><span class="bn-tag"><span>EBP01-049</span><span class="bn-sep"> · </span><span>Market value $447.46</span></span></li>
+              <li class="bn-card" style="--i:2"><span class="bn-sleeve"><img src="/binder/ebp01-025.webp" width="400" height="558" loading="lazy" decoding="async" alt="Chillet, Dragon Whisperer. Palworld EBP01-025" /></span><span class="bn-tag"><span>EBP01-025</span><span class="bn-sep"> · </span><span>Market value $646.40</span></span></li>
             </ul>
             </div>
             <span class="bn-spine" aria-hidden="true"></span>
@@ -903,7 +903,7 @@
             <button class="bn-dot" type="button" data-cover="rb" aria-pressed="false" aria-label="Show Riftbound binder"></button>
             <button class="bn-dot" type="button" data-cover="pw" aria-pressed="false" aria-label="Show Palworld binder"></button>
           </div>
-          <p class="small bn-asof">Est. as of 11/11/2026</p>
+          <p class="small bn-asof">Market value as of 11/11/2026</p>
           <a class="btn btn-s" data-cta="binder_track" href="https://app.cardostcg.com/?utm_source=web&utm_medium=teaser">Track your chase cards →</a>
         </div>
       </div>
@@ -912,12 +912,12 @@
     <section id="ledger" aria-labelledby="ledger-h">
       <div class="wrap">
         <span class="label">SEC_05 // The ledger</span>
-        <h2 id="ledger-h">Paid stays. Est. sits. Sold updates the lot.</h2>
+        <h2 id="ledger-h">Paid stays. Market value sits. Sold updates the lot.</h2>
         <div class="panel brk">
           <ul class="spec">
             <li>Cost sits on every card, in FIFO lots</li>
             <li>A sale closes the oldest lot first and shows the actual gain or loss</li>
-            <li>Market prices are tagged Est. Type your own price anytime</li>
+            <li>Market prices are labeled Market value. Type your own price anytime</li>
             <li>P&amp;L shows up, down, or even</li>
           </ul>
         </div>
@@ -925,7 +925,7 @@
         <div class="cells g4">
           <div><p>Log any card, any set. Raw or graded. Type it in if you need to.</p></div>
           <div><p>Any grading company. PSA, BGS, CGC, or whatever slab you have.</p></div>
-          <div><p>Cost sits on every card. P&amp;L shows up, down, or even. Wrong estimate? Enter your own. Tagged Est.</p></div>
+          <div><p>Cost sits on every card. P&amp;L shows up, down, or even. Wrong estimate? Enter your own. Labeled Market value.</p></div>
           <div><p>Sealed product lists set MSRP next to market price.</p></div>
         </div>
       </div>
@@ -995,13 +995,13 @@
         <details><summary>What is the best app to track One Piece TCG profit?</summary><p>CardOS TCG: Portfolio Tracker tracks One Piece, Magic, Gundam, Riftbound, and Palworld cards with cost basis and profit, not just a collection total. Log any card by hand. Free core features on Android, iOS, and the web app at <a href="https://app.cardostcg.com">app.cardostcg.com</a>. CardOS TCG: Portfolio Tracker includes CardOS OP TCG, CardOS RB TCG, CardOS PW TCG (Palworld), CardOS GD TCG (Gundam), and Magic: The Gathering.</p></details>
         <details><summary>How do I track graded One Piece TCG cards from PSA, BGS, and CGC?</summary><p>Log slabs in the graded vault. Any grading company, including PSA, BGS, and CGC. Raw cards too. If a card is missing from the catalog, type it in. Unlimited logging, free.</p></details>
         <details><summary>Can I log a card that is not in the catalog?</summary><p>Yes. Any card data can be tracked through manual entry: name, set, cost, grade, whatever you have.</p></details>
-        <details><summary>Is there an app to track One Piece TCG profit and cost basis?</summary><p>Yes. CardOS TCG: Portfolio Tracker puts a cost on each card using FIFO lots. When you sell, you get the actual gain or loss. Estimates are tagged Est. You can type your own price. Links to <a href="https://www.tcgplayer.com/categories/trading-and-collectible-card-games/one-piece-card-game" target="_blank" rel="noopener">TCGPlayer</a> and <a href="https://www.ebay.com/sch/i.html?_nkw=one+piece+card+game" target="_blank" rel="noopener">eBay</a>. Core P&amp;L is free.</p></details>
+        <details><summary>Is there an app to track One Piece TCG profit and cost basis?</summary><p>Yes. CardOS TCG: Portfolio Tracker puts a cost on each card using FIFO lots. When you sell, you get the actual gain or loss. Estimates are labeled Market value. You can type your own price. Links to <a href="https://www.tcgplayer.com/categories/trading-and-collectible-card-games/one-piece-card-game" target="_blank" rel="noopener">TCGPlayer</a> and <a href="https://www.ebay.com/sch/i.html?_nkw=one+piece+card+game" target="_blank" rel="noopener">eBay</a>. Core P&amp;L is free.</p></details>
         <details><summary>What One Piece TCG apps are available on both iPhone and Android?</summary><p>CardOS TCG: Portfolio Tracker is available on Android (<a href="https://play.google.com/store/apps/details?id=com.cardos.optcg" target="_blank" rel="noopener">Google Play</a>), iOS (<a href="https://apps.apple.com/app/id6792994816" target="_blank" rel="noopener">App Store</a> ID 6792994816), and as a web app at <a href="https://app.cardostcg.com">app.cardostcg.com</a>. Your collection syncs across platforms.</p></details>
         <details><summary>Is CardOS TCG: Portfolio Tracker free?</summary><p>Core features are free: unlimited card logging (including manual entry), the graded vault (any grading company), current estimated value, basic P&amp;L, price alerts, and CSV import. Pro adds advanced P&amp;L drill-down, chart history, and CSV export. Card data is never gated. Only analysis depth is Pro. Plans and prices are on <a href="/get#deal" data-cta="faq_pricing">the download page</a>.</p></details>
         <details><summary>Does CardOS TCG: Portfolio Tracker track sealed One Piece TCG products?</summary><p>Yes. Booster boxes, starter decks, and case lots, with set MSRP next to current market price.</p></details>
         <details id="faq-riftbound"><summary>Does CardOS TCG: Portfolio Tracker track Riftbound cards?</summary><p>Yes. Riftbound: League of Legends sits in the same portfolio as One Piece TCG: cost basis, realized P&amp;L, graded vault, and sealed product tracking. RIFTBOUND: LEAGUE OF LEGENDS manufactured by UVS Games under license from Riot Games. ™ &amp; © 2026 Riot Games, Inc.</p></details>
         <details><summary>How big is the CardOS catalog?</summary><p>160,293 cards across 11 games and 1,136 sets, including promos and starter decks, with 2.9M+ price points updated daily. Yu-Gi-Oh! 60,591, Magic 53,345, Digimon 9,391, Pokémon 8,583, Union Arena 7,203, Lorcana 6,473, One Piece 6,229, Dragon Ball 4,050, Gundam 2,198, Riftbound 1,774, Palworld 456, as of Dec 9, 2026. All eleven are live.</p></details>
-        <details><summary>How often are prices updated?</summary><p>Prices update daily. You can type your own price anytime. Estimates are tagged Est.</p></details>
+        <details><summary>How often are prices updated?</summary><p>Prices update daily. You can type your own price anytime. Estimates are labeled Market value.</p></details>
         <details><summary>Can I see prices in my currency?</summary><p>Yes. Prices and portfolio totals in 12 currencies, including USD, EUR, GBP, CAD, AUD, and JPY.</p></details>
       </div>
     </section>
