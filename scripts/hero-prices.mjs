@@ -14,8 +14,11 @@
 // Exits non-zero, with a message per card, and writes nothing when any check fails.
 // P45.29c: a card whose rows are all quarantined, stale or unpriced, or whose catalog
 // price is null, is skipped (left out of prices.json, so the page shows art and name
-// with no number) instead of failing the run. More than MAX_SKIPS skipped cards, or a
-// game left with no priced card, still fails. Wrong keys, parity and the guard still fail.
+// with no number) instead of failing the run. More than MAX_SKIPS skipped cards fails.
+// A game with no priced card fails, unless every card in it was skipped: then it only
+// warns, so one frozen game cannot freeze the others (12/13: the three One Piece prints
+// are stale_frozen and the app shows no price for them). Wrong keys, parity and the
+// guard still fail.
 // Never writes 0 for a missing number. Null stays null.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -236,19 +239,29 @@ function main() {
   const cards = {};
   const pricedByGame = {};
   const skipped = [];
+  const skippedByGame = {};
   for (const c of list) {
     const id = String(c.card_id);
     pricedByGame[c.game] = pricedByGame[c.game] || 0;
     const res = priceCard(c, rows, baselineFor(id, prev, baseline));
     errors.push(...res.errors);
-    if (res.skip) skipped.push(`${id}: ${res.skip}`);
+    if (res.skip) {
+      skipped.push(`${id}: ${res.skip}`);
+      skippedByGame[c.game] = (skippedByGame[c.game] || 0) + 1;
+    }
     if (res.entry && !res.errors.length) {
       cards[id] = res.entry;
       pricedByGame[c.game]++;
     }
   }
   for (const [game, n] of Object.entries(pricedByGame)) {
-    if (n === 0) errors.push(`${game}: zero priced cards`);
+    if (n !== 0) continue;
+    const inGame = list.filter((c) => c.game === game).length;
+    if ((skippedByGame[game] || 0) === inGame) {
+      console.log(`::warning::hero-prices: ${game} has no priced card; all ${inGame} skipped (stale or no catalog price). Its cards show with no number.`);
+    } else {
+      errors.push(`${game}: zero priced cards`);
+    }
   }
   if (skipped.length > MAX_SKIPS) errors.push(`${skipped.length} cards skipped, more than ${MAX_SKIPS}`);
   for (const sk of skipped) console.log(`hero-prices: skip ${sk}`);
@@ -272,7 +285,7 @@ function main() {
     if (!e) { console.log(`  ${String(c.card_id).padEnd(10)} skipped, no number`); continue; }
     console.log(`  ${String(c.card_id).padEnd(10)} ${String(e.price).padStart(10)}  move ${e.move_30d ?? 'null'}  series ${e.series_30d ? e.series_30d.length : 'null'}  as_of ${e.as_of}`);
   }
-  console.log(`hero-prices: ok, wrote ${list.length} cards to ${outFile.replace(ROOT + '/', '')}`);
+  console.log(`hero-prices: ok, wrote ${Object.keys(cards).length} of ${list.length} cards to ${outFile.replace(ROOT + '/', '')}`);
 }
 
 try {
