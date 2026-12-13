@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # the alarm step below opens or closes one issue
 
 concurrency:
   group: hero-prices
@@ -86,3 +87,25 @@ jobs:
           git add $FILES
           git commit -m "Hero prices and site counts: daily refresh $(date -u +%F)"
           git push
+
+      # Freeze alarm. A failed run, or prices.json whose newest as_of is more than 3 days
+      # old, opens one issue (GitHub emails the repo owner) or comments on the open one.
+      # A healthy run closes it. 12/09 to 12/13 the job was red for five days unseen.
+      - name: Alert when hero prices fail or go stale
+        if: ${{ always() && steps.gate.outputs.ready == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Hero prices are failing or stale"
+          NEWEST=$(node -e "try{const c=Object.values(JSON.parse(require('fs').readFileSync('hero/prices.json','utf8')).cards||{});console.log(c.map(x=>x.as_of).filter(Boolean).sort().pop()||'')}catch(e){console.log('')}")
+          AGE=999
+          if [ -n "$NEWEST" ]; then AGE=$(( ( $(date -u +%s) - $(date -u -d "$NEWEST" +%s) ) / 86400 )); fi
+          OPEN=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$JOB_STATUS" != "success" ] || [ "$AGE" -gt 3 ]; then
+            MSG="Run: $RUN_URL. Job status: $JOB_STATUS. Newest hero price as_of: ${NEWEST:-none} ($AGE days old). The site shows prices up to 21 days old, then drops them. The build step log says why."
+            if [ -n "$OPEN" ]; then gh issue comment "$OPEN" --body "$MSG"; else gh issue create --title "$TITLE" --body "$MSG"; fi
+          elif [ -n "$OPEN" ]; then
+            gh issue close "$OPEN" --comment "Recovered: $RUN_URL. Newest as_of $NEWEST."
+          fi

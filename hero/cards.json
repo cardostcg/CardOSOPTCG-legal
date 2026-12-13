@@ -1,21 +1,23 @@
 {
-  "note": "Hand list. Membership and order are edited by hand. price_key is the exact print the app prices (catalog card_image_id is id for One Piece, id_variant for Riftbound and Palworld). Prices live in hero/prices.json, written daily by scripts/hero-prices.mjs. 320px spiral WebP total 315898 bytes. The three nearest thumbs are 88658 bytes. Detail opens the existing 400px binder file.",
+  "note": "Hand list. Membership and order are edited by hand. price_key is the exact print the app prices (catalog card_image_id is id for One Piece, id_variant for Riftbound and Palworld). Prices live in hero/prices.json, written daily by scripts/hero-prices.mjs. 320px spiral WebP total 316096 bytes. The three nearest thumbs are 88658 bytes. Detail opens the existing 400px binder file. 12/13: the three One Piece cards were swapped for prints whose price moves (OP11-118, EB05-010, OP17-022), because optcgapi stopped re-scraping ST01-012, OP05-119 and EB04-061. A new card carries guard_price, the price checked by hand when it was added, until it has a committed price.",
   "cards": [
     {
-      "card_id": "ST01-012",
-      "card_image_id": "st01-012",
+      "card_id": "OP11-118",
+      "card_image_id": "op11-118",
       "game": "one-piece",
-      "set_code": "ST01",
-      "number": "012",
+      "set_code": "OP11",
+      "number": "118",
       "name": "Monkey.D.Luffy",
-      "rarity": "Signature",
-      "printing": "Gold-stamped",
+      "rarity": "SEC",
+      "printing": "Manga",
       "mat": "op",
       "chase": false,
       "price_key": {
-        "id": "ST01-012_p3",
+        "id": "OP11-118_p2",
         "variant": "base",
-        "source": "tcgplayer_en"
+        "source": "tcgplayer_en",
+        "guard_price": 1138.56,
+        "guard_as_of": "2026-12-13"
       }
     },
     {
@@ -53,20 +55,22 @@
       }
     },
     {
-      "card_id": "OP05-119",
-      "card_image_id": "op05-119",
+      "card_id": "EB05-010",
+      "card_image_id": "eb05-010",
       "game": "one-piece",
-      "set_code": "OP05",
-      "number": "119",
-      "name": "Monkey.D.Luffy",
-      "rarity": "SP",
-      "printing": "Gold",
+      "set_code": "EB05",
+      "number": "010",
+      "name": "Nico Robin",
+      "rarity": "Leader",
+      "printing": "Super Leader Alt Art",
       "mat": "op",
       "chase": false,
       "price_key": {
-        "id": "OP05-119_p8",
+        "id": "EB05-010_p2",
         "variant": "base",
-        "source": "tcgplayer_en"
+        "source": "tcgplayer_en",
+        "guard_price": 1283.12,
+        "guard_as_of": "2026-12-13"
       }
     },
     {
@@ -104,20 +108,22 @@
       }
     },
     {
-      "card_id": "EB04-061",
-      "card_image_id": "eb04-061",
+      "card_id": "OP17-022",
+      "card_image_id": "op17-022",
       "game": "one-piece",
-      "set_code": "EB04",
-      "number": "061",
-      "name": "Monkey.D.Luffy",
-      "rarity": "SP",
-      "printing": null,
+      "set_code": "OP17",
+      "number": "022",
+      "name": "Shanks",
+      "rarity": "SR",
+      "printing": "Manga",
       "mat": "op",
       "chase": false,
       "price_key": {
-        "id": "EB04-061_p2",
+        "id": "OP17-022_p2",
         "variant": "base",
-        "source": "tcgplayer_en"
+        "source": "tcgplayer_en",
+        "guard_price": 1250.54,
+        "guard_as_of": "2026-12-13"
       }
     },
     {

@@ -310,4 +310,12 @@ This section supersedes the Data, Detail and CTA parts above where they differ.
 - The web app has no sign-up URL or mode. Sign-up is a toggle on the sign-in screen, and `?mode=signup` is ignored. The primary CTA is `Get started →` to `https://app.cardostcg.com/` with `utm_source`, `utm_medium`, `source`, `card_id` and `game`, on the hero and in the detail.
 - "Open web app" is gone from the hero. The header "Web app" chip stays and still sends `landing_cta_tapped` `web_app` on desktop. Phones have no web app CTA in the hero now.
 
+## 13 Dec 2026: One Piece swap and freeze alarm
+
+- The three One Piece cards are now OP11-118 Monkey.D.Luffy (Manga, SEC), EB05-010 Nico Robin (Super Leader Alt Art) and OP17-022 Shanks (Manga, SR), in the slots the old ones held. optcgapi had stopped re-scraping ST01-012, OP05-119 and EB04-061; the app withholds them as stale, so the hero showed One Piece with no prices and the job stopped refreshing from 12/09.
+- Pick rule for a hero card: a price over $1,000, scraped within the week, not flagged stale today, a non-null catalog price, and at least 4 different prices in 30 days.
+- A new card carries `guard_price` and `guard_as_of` in its `price_key` until it has a committed price, so the 10x mapping guard still applies on its first run.
+- The art carries the SAMPLE watermark, same as the cards it replaces (see the binder doc). Clean art is still open.
+- The workflow opens one issue when a run fails or the newest price is more than 3 days old, and closes it when the hero is fresh again.
+
 _Locked 22 Nov 2026. Gates lifted the same night. Hand list is the ten binder cards. Kill switch is `?hero=wave`._

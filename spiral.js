@@ -11,7 +11,7 @@
    circle every card sweeps stays clear of the type at every orbit phase.
    Depth is static per slot, so dimming and blur are static too.
 
-   Image weight: 10 x 320px WebP = 315,898 bytes. Nearest three = 88,658 bytes.
+   Image weight: 10 x 320px WebP = 316,096 bytes. Nearest three = 88,658 bytes.
    Detail art is the existing 400px file in /binder/, loaded on open.
 
    Prices. /hero/cards.json is the hand list. /hero/prices.json is written daily by

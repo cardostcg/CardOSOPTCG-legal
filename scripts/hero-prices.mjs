@@ -125,9 +125,13 @@ function loadBaseline(file) {
   }
 }
 
-function baselineFor(cardId, prev, baseline) {
+function baselineFor(cardId, prev, baseline, card) {
   const p = prev && prev.cards && prev.cards[cardId];
   if (p && isNum(p.price) && p.price > 0) return { value: p.price, from: 'hero/prices.json' };
+  // A card new to the hand list has no committed price yet. Its price_key carries the
+  // price checked by hand when it was added (guard_price, with guard_as_of).
+  const g = card && card.price_key && card.price_key.guard_price;
+  if (isNum(g) && g > 0) return { value: g, from: `guard_price set ${card.price_key.guard_as_of || 'by hand'}` };
   const b = baseline && Array.isArray(baseline.cards) && baseline.cards.find((c) => String(c.card_id) === cardId);
   if (b && isNum(b.price) && b.price > 0) return { value: b.price, from: `hand value as of ${b.as_of || baseline.as_of || 'origin/main'}` };
   return null;
@@ -243,7 +247,7 @@ function main() {
   for (const c of list) {
     const id = String(c.card_id);
     pricedByGame[c.game] = pricedByGame[c.game] || 0;
-    const res = priceCard(c, rows, baselineFor(id, prev, baseline));
+    const res = priceCard(c, rows, baselineFor(id, prev, baseline, c));
     errors.push(...res.errors);
     if (res.skip) {
       skipped.push(`${id}: ${res.skip}`);
