@@ -1,6 +1,6 @@
--- 20261213220000_hero_prices_v_op_swap.sql · hero card swap, One Piece
--- STATUS: written 2026-12-13, applied after the PR that changes hero/cards.json merges.
--- Rename this file to the version prod records once applied (AGENTS.md migrations rule).
+-- 20261214172914_hero_prices_v_op_swap.sql · hero card swap, One Piece
+-- STATUS: APPLIED to prod 2026-12-14 (version 20261214172914, Supabase connector),
+-- after #90 merged. Written as 20261213220000; renamed to the recorded version.
 --
 -- Why: since 12/09 the three One Piece hero prints (ST01-012_p3, OP05-119_p8,
 -- EB04-061_p2) are stale_frozen every night: optcgapi has not re-scraped them in weeks
