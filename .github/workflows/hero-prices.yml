@@ -42,14 +42,14 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.gate.outputs.ready == 'true'
 
       - name: Fetch main for the first-run guard baseline
         if: steps.gate.outputs.ready == 'true'
         run: git fetch --no-tags --depth=1 origin main
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.gate.outputs.ready == 'true'
         with:
           node-version: '20'
@@ -59,6 +59,7 @@ jobs:
         run: command -v psql >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q postgresql-client)
 
       - name: Build hero/prices.json
+        id: prices
         if: steps.gate.outputs.ready == 'true'
         env:
           HERO_PRICES_DB_URL: ${{ secrets.HERO_PRICES_DB_URL }}
@@ -67,6 +68,7 @@ jobs:
       # Site counts (trust pyramid #9). Runs even when the price step failed, so one
       # stale hero card never freezes the counts. Inert until hero.stats_v exists.
       - name: Build hero/stats.json and fill the page counts
+        id: stats
         if: ${{ !cancelled() && steps.gate.outputs.ready == 'true' }}
         env:
           HERO_PRICES_DB_URL: ${{ secrets.HERO_PRICES_DB_URL }}
@@ -75,6 +77,7 @@ jobs:
           node scripts/site-stats.mjs render
 
       - name: Commit if changed
+        id: commit
         if: ${{ !cancelled() && steps.gate.outputs.ready == 'true' }}
         run: |
           FILES="hero/prices.json hero/stats.json index.html how-cardos-prices-cards.html"
@@ -88,24 +91,46 @@ jobs:
           git commit -m "Hero prices and site counts: daily refresh $(date -u +%F)"
           git push
 
-      # Freeze alarm. A failed run, or prices.json whose newest as_of is more than 3 days
-      # old, opens one issue (GitHub emails the repo owner) or comments on the open one.
-      # A healthy run closes it. 12/09 to 12/13 the job was red for five days unseen.
-      - name: Alert when hero prices fail or go stale
+      # Alarms, one issue per concern, so one failing step never hides or fakes another.
+      # GitHub emails the repo owner when an issue opens. A later bad run comments; a good
+      # run closes it.
+      #  - "Hero prices are failing or stale": the price build or the commit failed, or the
+      #    newest as_of is more than 3 days old (the page drops prices after 21 days).
+      #  - "Hero cards withheld": a hand-list card has no price (stale at the source or no
+      #    catalog price). Early warning to swap it before the hero shows it blank.
+      #  - "Site counts are failing": scripts/site-stats.mjs failed. Counts stay as committed.
+      # 12/09-12/13 the job was red five days unseen; 12/14 a site-counts failure kept the
+      # hero price issue open although prices were fine.
+      - name: Alerts
         if: ${{ always() && steps.gate.outputs.ready == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          JOB_STATUS: ${{ job.status }}
+          PRICES: ${{ steps.prices.outcome }}
+          COMMIT: ${{ steps.commit.outcome }}
+          STATS: ${{ steps.stats.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          TITLE="Hero prices are failing or stale"
+          alarm() { # title, bad (1/0), message
+            local open
+            open=$(gh issue list --state open --search "\"$1\" in:title" --json number,title --jq "[.[] | select(.title == \"$1\")][0].number // empty")
+            if [ "$2" = 1 ]; then
+              if [ -n "$open" ]; then gh issue comment "$open" --body "$3"; else gh issue create --title "$1" --body "$3"; fi
+            elif [ -n "$open" ]; then
+              gh issue close "$open" --comment "Recovered: $RUN_URL"
+            fi
+          }
           NEWEST=$(node -e "try{const c=Object.values(JSON.parse(require('fs').readFileSync('hero/prices.json','utf8')).cards||{});console.log(c.map(x=>x.as_of).filter(Boolean).sort().pop()||'')}catch(e){console.log('')}")
           AGE=999
           if [ -n "$NEWEST" ]; then AGE=$(( ( $(date -u +%s) - $(date -u -d "$NEWEST" +%s) ) / 86400 )); fi
-          OPEN=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
-          if [ "$JOB_STATUS" != "success" ] || [ "$AGE" -gt 3 ]; then
-            MSG="Run: $RUN_URL. Job status: $JOB_STATUS. Newest hero price as_of: ${NEWEST:-none} ($AGE days old). The site shows prices up to 21 days old, then drops them. The build step log says why."
-            if [ -n "$OPEN" ]; then gh issue comment "$OPEN" --body "$MSG"; else gh issue create --title "$TITLE" --body "$MSG"; fi
-          elif [ -n "$OPEN" ]; then
-            gh issue close "$OPEN" --comment "Recovered: $RUN_URL. Newest as_of $NEWEST."
+          WITHHELD=$(node -e "try{const f=require('fs');const p=JSON.parse(f.readFileSync('hero/prices.json','utf8')).cards||{};const h=JSON.parse(f.readFileSync('hero/cards.json','utf8')).cards||[];console.log(h.map(c=>String(c.card_id)).filter(i=>!p[i]).join(', '))}catch(e){console.log('')}")
+          BAD=0
+          if [ "$PRICES" != "success" ] || [ "$COMMIT" = "failure" ] || [ "$AGE" -gt 3 ]; then BAD=1; fi
+          alarm "Hero prices are failing or stale" "$BAD" "Run: $RUN_URL. Price build: $PRICES. Commit: $COMMIT. Newest hero price as_of: ${NEWEST:-none} ($AGE days old). The site drops prices older than 21 days. The 'Build hero/prices.json' log says why."
+          W=0; [ -n "$WITHHELD" ] && [ "$PRICES" = "success" ] && W=1
+          if [ "$PRICES" = "success" ] || [ -n "$WITHHELD" ]; then
+            alarm "Hero cards withheld" "$W" "Run: $RUN_URL. No price for: $WITHHELD. The app withholds these (stale at the source or no catalog price), so the hero shows them with no number. Swap them in hero/cards.json plus the hero.prices_v keys, or wait for the source."
+          fi
+          if [ "$STATS" = "failure" ] || [ "$STATS" = "success" ]; then
+            S=0; [ "$STATS" = "failure" ] && S=1
+            alarm "Site counts are failing" "$S" "Run: $RUN_URL. scripts/site-stats.mjs failed; the page counts stay as committed. The 'Build hero/stats.json' log says why."
           fi
