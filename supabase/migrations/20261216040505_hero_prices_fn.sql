@@ -1,5 +1,6 @@
--- 20261215200000_hero_prices_fn.sql · hero prices by key list, so a hero swap is one PR
--- STATUS: written 2026-12-15. Rename to the version prod records once applied.
+-- 20261216040505_hero_prices_fn.sql · hero prices by key list, so a hero swap is one PR
+-- STATUS: APPLIED to prod 2026-12-16 (version 20261216040505, Supabase connector). Written
+-- as 20261215200000. Additive: the job uses it once this PR's hero-prices.mjs merges.
 --
 -- Why: hero.prices_v hard-codes the ten hero keys. Every swap of a hero card needed this
 -- view re-created in step with the hero/cards.json PR; on 12/13 the PR merged first and
