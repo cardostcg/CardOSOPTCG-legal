@@ -21,8 +21,17 @@ test('a null or zero count fails instead of printing 0', () => {
   assert.throws(() => buildStats([], '2026-11-28', null), /no rows/);
 });
 
-test('an unknown game needs a display name', () => {
-  assert.throws(() => buildStats([row('XX', 10, 1, 1)], '2026-11-28', null), /XX: no display name/);
+test('an unknown game is left out of the counts with a warning, not a failure', () => {
+  const logs = [];
+  const log = console.log;
+  console.log = (m) => logs.push(String(m));
+  try {
+    const s = buildStats([...ROWS, row('XX', 99999, 9, 99999)], '2026-11-28', null);
+    assert.equal(s.cards, 36190);
+    assert.equal(s.games, 2);
+    assert.ok(!s.by_game.some((g) => g.game === 'XX'));
+  } finally { console.log = log; }
+  assert.ok(logs.some((m) => /::warning::.*left out of the counts: XX/.test(m)));
 });
 
 test('a large drop is refused', () => {

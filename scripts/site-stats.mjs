@@ -10,7 +10,10 @@
 // hero/stats.json is the one source. A game counts as live when it has at least one
 // priced listed card. Totals (cards, sets, games) cover live games only, like the 11/20
 // copy. Null never becomes 0: a missing or non-positive count fails the run and nothing
-// is written. Before hero.stats_v exists (supabase/migrations/20261128090000_hero_stats_v.sql),
+// is written. A game hero.stats_v returns but GAMES does not name is left out of the counts
+// with a warning, not a failure: the site claims only the games named here, and a game the
+// app adds never turns the daily job red. Naming it in GAMES is the decision to publish it.
+// Before hero.stats_v exists (supabase/migrations/20261128090000_hero_stats_v.sql),
 // fetch logs a notice and leaves hero/stats.json as committed.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
@@ -63,10 +66,11 @@ export function buildStats(rows, asOf, prev) {
   if (!Array.isArray(rows) || !rows.length) throw new Error('hero.stats_v returned no rows');
   const errors = [];
   const byGame = [];
+  const unlisted = [];
   let points = null;
   for (const r of rows) {
     const g = String(r.game);
-    if (!GAMES[g]) { errors.push(`${g}: no display name in GAMES (scripts/site-stats.mjs); add one`); continue; }
+    if (!GAMES[g]) { unlisted.push(g); continue; }
     for (const k of ['cards', 'sets']) if (!isCount(r[k])) errors.push(`${g}: ${k} is ${r[k]}, expected a positive count`);
     if (!Number.isInteger(r.priced) || r.priced < 0) errors.push(`${g}: priced is ${r.priced}`);
     if (!isCount(Number(r.price_points))) errors.push(`${g}: price_points is ${r.price_points}`);
@@ -75,6 +79,9 @@ export function buildStats(rows, asOf, prev) {
     byGame.push({ game: g, cards: r.cards, sets: r.sets, priced: r.priced, live: r.priced > 0 });
   }
   if (errors.length) throw new Error(errors.join('; '));
+  if (unlisted.length) {
+    console.log(`::warning::site-stats: not on the site yet, left out of the counts: ${unlisted.sort().join(', ')}. Name them in GAMES (scripts/site-stats.mjs) to publish them.`);
+  }
   byGame.sort((a, b) => b.cards - a.cards || GAMES[a.game].order - GAMES[b.game].order);
   const live = byGame.filter((g) => g.live);
   if (!live.length) throw new Error('no game has a priced card');

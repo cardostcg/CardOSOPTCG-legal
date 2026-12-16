@@ -73,7 +73,27 @@ function readJson(file, what) {
 
 /* ---------- rows ---------- */
 
-function liveRows() {
+// The key list hero.prices(jsonb) reads, built from the hand list. game and
+// catalog_image_id follow the app's keys: One Piece prices are keyed by the catalog
+// card_image_id itself; Riftbound and Palworld by card_id plus variant.
+const GAME_CODE = { 'one-piece': 'OP', riftbound: 'RB', palworld: 'PW' };
+export function keyList(cards) {
+  return cards.map((c) => {
+    const k = c.price_key || {};
+    const game = GAME_CODE[c.game];
+    if (!game) throw new Error(`${c.card_id}: game ${c.game} has no price source mapping`);
+    return {
+      hero_key: String(c.card_id),
+      game,
+      price_key: k.id,
+      variant: k.variant,
+      source: k.source,
+      catalog_image_id: game === 'OP' ? k.id : `${k.id}_${k.variant}`,
+    };
+  });
+}
+
+function liveRows(cards) {
   const url = process.env.HERO_PRICES_DB_URL;
   if (!url) throw new Error('HERO_PRICES_DB_URL is not set');
   let u;
@@ -90,18 +110,26 @@ function liveRows() {
     PGCONNECT_TIMEOUT: '15',
     PGAPPNAME: 'hero-prices',
   };
-  const sql = `select coalesce(json_agg(t order by t.hero_key, t.snapshot_date), '[]'::json)
-    from (select hero_key, price_key, source, variant, snapshot_date::text as snapshot_date,
-                 price::float8 as price, quarantined, stale, market_price::float8 as market_price
-            from hero.prices_v) t`;
+  const cols = `hero_key, price_key, source, variant, snapshot_date::text as snapshot_date,
+                 price::float8 as price, quarantined, stale, market_price::float8 as market_price`;
+  const wrap = (from) => `select coalesce(json_agg(t order by t.hero_key, t.snapshot_date), '[]'::json)
+    from (select ${cols} from ${from}) t;`;
+  const run = (sql, vars) => execFileSync('psql', ['-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', ...vars, '-f', '-'], {
+    env, input: sql, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 60000,
+  });
+  const clean = (e) => String(e.stderr || e.message || '').split('\n')[0].replace(/postgres(ql)?:\/\/\S+/g, '<url>');
+  // hero.prices(jsonb) reads the keys from cards.json, so a hero swap needs no migration.
+  // hero.prices_v (hard-coded keys) is the fallback while the function is not deployed.
   let out;
   try {
-    out = execFileSync('psql', ['-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-c', sql], {
-      env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000,
-    });
+    out = run(wrap(`hero.prices(:'keys'::jsonb)`), ['-v', `keys=${JSON.stringify(keyList(cards))}`]);
   } catch (e) {
-    const msg = String(e.stderr || e.message || '').split('\n')[0];
-    throw new Error(`psql failed: ${msg.replace(/postgres(ql)?:\/\/\S+/g, '<url>')}`);
+    const msg = clean(e);
+    if (!/function hero\.prices\(jsonb\) does not exist|function hero\.prices.*does not exist/.test(msg)) {
+      throw new Error(`psql failed: ${msg}`);
+    }
+    console.log('::notice::hero-prices: hero.prices(jsonb) is not deployed; reading hero.prices_v');
+    try { out = run(wrap('hero.prices_v'), []); } catch (e2) { throw new Error(`psql failed: ${clean(e2)}`); }
   }
   return JSON.parse(out.trim() || '[]');
 }
@@ -233,7 +261,7 @@ function main() {
   const list = Array.isArray(hand.cards) ? hand.cards : [];
   if (!list.length) throw new Error('hand list has no cards');
 
-  const rows = args.fixture ? readJson(resolve(process.cwd(), args.fixture), 'fixture') : liveRows();
+  const rows = args.fixture ? readJson(resolve(process.cwd(), args.fixture), 'fixture') : liveRows(list);
   if (!Array.isArray(rows)) throw new Error('rows are not an array');
 
   const prev = loadPrev(prevFile);
