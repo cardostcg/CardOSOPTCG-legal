@@ -109,6 +109,7 @@ jobs:
           COMMIT: ${{ steps.commit.outcome }}
           STATS: ${{ steps.stats.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HERO_PRICES_DB_URL: ${{ secrets.HERO_PRICES_DB_URL }}
         run: |
           alarm() { # title, bad (1/0), message
             local open
@@ -128,7 +129,9 @@ jobs:
           alarm "Hero prices are failing or stale" "$BAD" "Run: $RUN_URL. Price build: $PRICES. Commit: $COMMIT. Newest hero price as_of: ${NEWEST:-none} ($AGE days old). The site drops prices older than 21 days. The 'Build hero/prices.json' log says why."
           W=0; [ -n "$WITHHELD" ] && [ "$PRICES" = "success" ] && W=1
           if [ "$PRICES" = "success" ] || [ -n "$WITHHELD" ]; then
-            alarm "Hero cards withheld" "$W" "Run: $RUN_URL. No price for: $WITHHELD. The app withholds these (stale at the source or no catalog price), so the hero shows them with no number. Swap them in hero/cards.json plus the hero.prices_v keys, or wait for the source."
+            SUGGEST=""
+            if [ "$W" = 1 ]; then SUGGEST=$(node scripts/hero-candidates.mjs "$WITHHELD" 2>&1 || true); fi
+            alarm "Hero cards withheld" "$W" "Run: $RUN_URL. No price for: $WITHHELD. The app withholds these (stale at the source or no catalog price), so the hero shows them with no number. Swap them, or wait for the source.$SUGGEST"
           fi
           if [ "$STATS" = "failure" ] || [ "$STATS" = "success" ]; then
             S=0; [ "$STATS" = "failure" ] && S=1
