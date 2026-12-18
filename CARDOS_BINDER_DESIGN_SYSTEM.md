@@ -88,7 +88,7 @@ Ledger type, no additions. Sample's Japanese cover text is dropped.
 
 ## Data
 - Cards come from real catalog rows. Est. price is `card_catalog.market_price`, the same value the app shows. Null price renders "—", never "$0.00".
-- Price snapshot is baked into the page with its date shown: `Est. as of 11/11/2026`. Cards, prices and date are hard-coded in `index.html`. Images are local files in `/binder/`, 400px webp.
+- Prices come from the daily `hero/prices.json`, the same file the spiral hero reads, so the binder and the hero never disagree (since 12/18/2026). Each sleeve carries `data-card`; a small script fills the tag and the as-of line. A card with no price, or one older than 21 days, shows N/A. The markup keeps dated values as the no-JS and failed-fetch fallback. The One Piece page shows the current hero One Piece cards (OP11-118, EB05-010, OP17-022).
 - Only pick rows whose price was refreshed recently. On 11/11/2026 the OP alt-art rows were last refreshed 11/03.
 - Never describe how prices are captured. No pipeline words in markup, alt text, or JSON-LD.
 
