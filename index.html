@@ -341,13 +341,6 @@
     @media (min-width: 900px) { .readout { grid-template-columns: repeat(4, 1fr); } }
     .big { font: 500 clamp(1.25rem, 2.4vw, 1.75rem)/1.2 var(--sans); color: var(--gold-100); }
     .small { font: 500 11px var(--sans); letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--faint); margin-top: 8px; }
-    /* game logos */
-    .games { grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
-    @media (min-width: 900px) { .games { grid-template-columns: repeat(6, 1fr); } }
-    .games li { list-style: none; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; }
-    .games img { display: block; height: 36px; width: auto; max-width: 100%; object-fit: contain; }
-    .games .st { font: 500 10px var(--sans); letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--faint); }
-    .games .st.live { color: var(--text); }
     /* catalog split bar */
     .split { margin-top: 16px; }
     .split-bar { display: flex; height: 14px; border: 1px solid var(--hairline); border-radius: var(--r-sm); overflow: hidden; background: var(--surface); }
@@ -809,14 +802,6 @@
           <div><div class="big">6.7M+</div><div class="small">Price points · updated daily</div></div>
           <div><div class="big" data-n="11">11</div><div class="small">Games · all live</div></div>
         </div>
-        <ul class="cells games" aria-label="Games in the catalog">
-          <li><img src="/games/magic.png" width="1050" height="353" loading="lazy" decoding="async" alt="Magic: The Gathering logo" /><span class="st live">Live</span></li>
-          <li><img src="/games/one-piece.png" width="561" height="145" loading="lazy" decoding="async" alt="One Piece Card Game logo" /><span class="st live">Live</span></li>
-          <li><img src="/games/gundam.png" width="640" height="289" loading="lazy" decoding="async" alt="Gundam Card Game logo" /><span class="st live">Live</span></li>
-          <li><img src="/games/riftbound.png" width="720" height="316" loading="lazy" decoding="async" alt="Riftbound: League of Legends logo" /><span class="st live">Live</span></li>
-          <li><img src="/games/palworld.png" width="472" height="168" loading="lazy" decoding="async" alt="Palworld logo" /><span class="st live">Live</span></li>
-          <li><img src="/games/digimon.png" width="348" height="96" loading="lazy" decoding="async" alt="Digimon Card Game logo" /><span class="st live">Live</span></li>
-        </ul>
         <div class="split">
           <div class="split-bar" role="img" aria-label="Catalog split: Magic 146,588 cards, Yu-Gi-Oh! 60,591, Digimon 9,391, Pokémon 8,583, Union Arena 7,203, Lorcana 6,473, One Piece 6,263, Dragon Ball 4,050, Gundam 2,198, Riftbound 1,774, Palworld 456.">
             <span class="seg seg-mtg" title="Magic: 146,588 cards (58%)"></span>
@@ -845,7 +830,7 @@
             <li><i class="d d-pw"></i>Palworld<b>456</b><span class="st live">Live</span></li>
           </ul>
         </div>
-        <p class="tm">Catalog readout as of Dec 25, 2026. Test users excluded. Every price labeled Market value. Game names and logos are trademarks of their respective owners. No affiliation or endorsement implied.</p>
+        <p class="tm">Catalog readout as of Dec 25, 2026. Test users excluded. Every price labeled Market value. Game names are trademarks of their respective owners. No affiliation or endorsement implied.</p>
       </div>
     </section>
 
