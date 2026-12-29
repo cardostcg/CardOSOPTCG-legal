@@ -258,7 +258,6 @@
       --gold-500: #EF9F27; --gold-700: #B86F0E; --gold-900: #3D2304;
       --glow: radial-gradient(60% 70% at 70% 45%, rgba(239,159,39,.18), transparent 70%);
       --text: rgba(255,247,230,.94); --muted: rgba(255,247,230,.62); --faint: rgba(255,247,230,.52);
-      --vermilion: #D9381E;
       --gold-dim: rgba(239,159,39,.35); --gold-hatch: rgba(247,198,106,.30);
       --sans: "DM Sans", system-ui, sans-serif;
       /* Premium system tokens. Source: CARDOS_PREMIUM_SYSTEM.md. */
@@ -304,13 +303,14 @@
     .brand img { width: 28px; height: 28px; border-radius: 6px; }
     .rail { display: none; margin: 0 auto; list-style: none; border: 1px solid var(--hairline); border-radius: 999px; padding: 3px; gap: 2px; }
     .rail a { display: block; padding: 4px 10px; border-radius: 999px; font: 500 11px var(--sans); color: var(--muted); text-decoration: none; }
-    .rail a.on { background: var(--gold-500); color: var(--void); }
+    .rail a.on { background: var(--accent); color: var(--on-accent); }
     @media (min-width: 900px) { .rail { display: flex; } }
     .hdr-r { display: flex; align-items: center; gap: 12px; margin-left: auto; }
     .chip { white-space: nowrap; flex: none; font: 500 11px var(--sans); text-transform: uppercase; letter-spacing: var(--tr-label); border: 1px solid rgba(255,247,230,.24); background: var(--void); color: var(--text); border-radius: 999px; padding: 6px 12px; cursor: pointer; text-decoration: none; }
     .btn { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--sans); text-transform: uppercase; letter-spacing: var(--tr-label); border-radius: 999px; padding: 14px 24px; text-decoration: none; }
-    .btn-p { background: var(--vermilion); color: #fff; }
-    .btn-p:hover { background: #B92D16; }
+    .btn-p { background: var(--accent); color: var(--on-accent); }
+    .btn-p:hover { background: var(--accent-hover); }
+    .btn-p:active { background: var(--accent-press); }
     .btn-s { border: 1px solid rgba(255,247,230,.24); color: var(--text); }
     .btn-s:hover { background: var(--surface-2); }
     header .btn { padding: 8px 14px; font-size: 11px; }
