@@ -118,7 +118,8 @@
     .shots { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; max-width: 640px; }
     @media (min-width: 600px) { .shots { grid-template-columns: repeat(2, 1fr); } }
     .shots figure { max-width: 300px; }
-    .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: var(--r-md); }
+    /* Capture spec, CARDOS_PREMIUM_SYSTEM.md section 8: Abyss mat, --r-md, neutral hairline, one 5:6 crop. */
+    .shots img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: top; background: var(--abyss); border: 1px solid var(--hairline-n); border-radius: var(--r-md); }
     .shots figcaption { font: 400 13px/1.6 var(--sans); color: var(--muted); margin-top: 10px; }
     /* proof */
     .stats { grid-template-columns: repeat(2, 1fr); }
