@@ -162,7 +162,7 @@ transform: translateY(1px) scale(.985);   /* --t-fast, both ways */
 - Three durations: `--t-fast` for color and press, `--t-base` for fades and reveals, `--t-slow` for panels and sheets.
 - One curve: `--ease`.
 - Interface elements move at most 8px.
-- The two set pieces keep their choreography and their own durations: the spiral (orbit, fly-in, fling) and the binder (hinge, fan). They use `--ease`.
+- The set pieces keep their choreography and their own durations: the spiral (orbit, fly-in, fling, detail dialog), the binder (hinge, fan) and the scanner viewfinder sweep. The spiral and binder use `--ease`.
 - Everything honors `prefers-reduced-motion` and the Motion chip.
 
 ## 12. The share image
@@ -188,6 +188,6 @@ A change passes only if these find nothing outside the named exceptions:
 - `--os-blue`, `--link`, `--indigo`
 - `--vermilion` or `#D9381E` outside loss rules
 - A `border-radius` literal that is not a token, `50%`, or a named physical object
-- A transition or animation duration that is not a token, outside the spiral and binder set pieces
+- A transition or animation duration that is not a token, outside the spiral, binder and viewfinder set pieces
 
 _Locked 29 Dec 2026._
