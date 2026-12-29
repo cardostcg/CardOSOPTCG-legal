@@ -42,7 +42,7 @@
   var RATIO = 88 / 63;
   var HALF_DIAG = Math.sqrt(1 + RATIO * RATIO) / 2;
   var LIFT = 1.075;
-  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  var EASE = 'cubic-bezier(.2, .8, .2, 1)'; // --ease, CARDOS_PREMIUM_SYSTEM.md
 
   var stage = document.getElementById('top');
   var root = document.getElementById('spiral');
