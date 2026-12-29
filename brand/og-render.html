@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<title>og-share.png render harness</title>
+<!--
+  Source of og-share.png (1200 x 630). Spec: CARDOS_PREMIUM_SYSTEM.md, section 12.
+  Regenerate from the repo root:
+
+  google-chrome --headless --disable-gpu --hide-scrollbars \
+    --window-size=1200,630 --force-device-scale-factor=1 \
+    --screenshot=og-share.png file://$PWD/brand/og-render.html
+-->
+<style>
+  @font-face { font-family: "DM Sans"; font-weight: 500; src: url(../fonts/dm-sans-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "DM Sans"; font-weight: 600; src: url(../fonts/dm-sans-latin-600-normal.woff2) format("woff2"); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #0A0E1A; }
+  .card {
+    position: relative; width: 1200px; height: 630px; padding: 80px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: radial-gradient(60% 90% at 88% 50%, rgba(239,159,39,.14), transparent 70%), #0A0E1A;
+    color: rgba(255,247,230,.94); font-family: "DM Sans", system-ui, sans-serif;
+  }
+  .icon { display: block; width: 72px; height: 72px; border-radius: 16px; }
+  h1 { font-weight: 600; font-size: 112px; line-height: 1; letter-spacing: -0.04em; }
+  h1 span { display: block; color: #EF9F27; }
+  .foot { display: flex; gap: 28px; align-items: baseline; font-weight: 500; font-size: 28px; line-height: 1.2; }
+  .foot .url { color: rgba(255,247,230,.62); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="icon" src="../icon.png" alt="" />
+    <h1>Every card logged.<span>Every dollar tracked.</span></h1>
+    <p class="foot"><span>CardOS TCG: Portfolio Tracker</span><span class="url">cardostcg.com</span></p>
+  </div>
+</body>
+</html>
