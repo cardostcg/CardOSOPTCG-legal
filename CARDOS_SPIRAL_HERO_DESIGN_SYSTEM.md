@@ -1,4 +1,5 @@
 # CARDOS_SPIRAL_HERO_DESIGN_SYSTEM.md · P45.23
+> **Superseded in part, 29 Dec 2026.** CARDOS_PREMIUM_SYSTEM.md now decides type (DM Sans only, no DM Mono), color roles (gold is the only accent, the focus ring is warm white, no blue), radius, spacing, alignment, press states and motion timing. Where this file differs on those, that file wins. Data, copy, accessibility and choreography rules here stay in force.
 
 > Status: LOCKED. Gates lifted 22 Nov 2026. The spiral is the landing hook. The wavefield sits in the readout, one section down. `?hero=wave` puts the wavefield back in the hero.
 > Scope: landing page hook on cardostcg.com. Desktop and mobile web. Not the app.
