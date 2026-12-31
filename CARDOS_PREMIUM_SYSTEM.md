@@ -150,7 +150,7 @@ Other rules:
 One press state for every pressable thing:
 
 ```css
-transform: translateY(1px) scale(.985);   /* 80ms down, 160ms back */
+transform: translateY(1px) scale(.985);   /* --t-fast, both ways */
 ```
 
 - The fill goes one step darker on press (`--accent-press` for the primary).
