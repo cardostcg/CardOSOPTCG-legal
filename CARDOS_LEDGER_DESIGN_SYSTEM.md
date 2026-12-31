@@ -1,6 +1,7 @@
 # CARDOS_LEDGER_DESIGN_SYSTEM.md · Landing Design System ("The Ledger")
 > Shipped P42.40b to cardostcg.com (merge 32d7de1, fix bad3295). Scope: apex landing only.
 > App tokens in `theme.ts` are unchanged. Companion to CARDOS_VOICE.md and CARDOS_DESIGN_DISCIPLINE.md.
+> **Superseded in part, 29 Dec 2026.** CARDOS_PREMIUM_SYSTEM.md now decides type (DM Sans only, no DM Mono), color roles (gold is the only accent, the focus ring is warm white, no blue), radius, spacing, alignment, press states and motion timing. Where this file differs on those, that file wins. Data, copy, accessibility and choreography rules here stay in force.
 
 ---
 

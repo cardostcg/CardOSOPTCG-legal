@@ -30,8 +30,8 @@ Stacked, not single-axis: 9-company graded vault (PSA, BGS, CGC, ACE, SGC, HGA, 
 ## Brand Commitments
 
 - **Mark:** Icon 2.0 is the only mark. No freestyle marks, no One Piece card art in icons or thumbnails.
-- **Palette:** Dark navy #0A0E1A, mint green #5DCAA5 (scarce accent, not decoration), blue CTA #378ADD.
-- **Typography:** DM Sans. Tighter hierarchy; restrained sizing.
+- **Palette:** Abyss #0A0E1A. Gold #EF9F27 is the only accent (scarce, not decoration). Teal #5DCAA5 marks gains only, vermilion marks losses only. See CARDOS_PREMIUM_SYSTEM.md.
+- **Typography:** DM Sans only, 400/500/600. Tighter hierarchy; restrained sizing.
 - **Hero line:** "Every card logged. Every dollar tracked."
 - **Grader line (verbatim):** "PSA, BGS, and CGC graded slabs, plus raw. Full 9-company vault under the hood."
 - **Free-core promise:** "Free core, forever. No paywall on the basics."
@@ -39,7 +39,7 @@ Stacked, not single-axis: 9-company graded vault (PSA, BGS, CGC, ACE, SGC, HGA, 
 - **Voice:** Precise, calm. No em-dashes, no hype stats, no fake urgency. Sounds like a vault, not a growth hack.
 - **Imagery:** Static only.
 - **Legal:** "Not affiliated with or endorsed by Bandai" where required.
-- **Premium = restraint:** More navy negative space, green as scarce accent, Icon 2.0 small and sharp.
+- **Premium = restraint:** More navy negative space, gold as scarce accent, Icon 2.0 small and sharp.
 
 ## Evidence on Hand
 

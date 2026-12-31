@@ -2,6 +2,7 @@
 > Status: SHIPPED P45.16 to cardostcg.com (11/11/2026, merge a0ba944). Real-phone check passed.
 > Scope: one interactive section on the apex landing (cardostcg.com). Extends the Ledger system. Does not touch theme.ts or the app.
 > Companion to CARDOS_LEDGER_DESIGN_SYSTEM.md and CARDOS_VOICE.md. Ledger rules win on any conflict not named here.
+> **Superseded in part, 29 Dec 2026.** CARDOS_PREMIUM_SYSTEM.md now decides type (DM Sans only, no DM Mono), color roles (gold is the only accent, the focus ring is warm white, no blue), radius, spacing, alignment, press states and motion timing. Where this file differs on those, that file wins. Data, copy, accessibility and choreography rules here stay in force.
 
 ---
 
