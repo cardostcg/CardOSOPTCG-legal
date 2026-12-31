@@ -27,18 +27,17 @@ const DROP_GUARD = 0.8; // a fetch that loses more than 20% of live cards is ref
 
 // Display names. order is the brand order used in "the One Piece, Magic, ... tracker".
 export const GAMES = {
-  OP:  { order: 1, name: 'One Piece', long: 'One Piece',            seg: 'op',  logo: 'One Piece Card Game' },
-  MTG: { order: 2, name: 'Magic',     long: 'Magic: The Gathering', seg: 'mtg', logo: 'Magic: The Gathering' },
-  GD:  { order: 3, name: 'Gundam',    long: 'Gundam',               seg: 'gd',  logo: 'Gundam Card Game' },
-  RB:  { order: 4, name: 'Riftbound', long: 'Riftbound',            seg: 'rb',  logo: 'Riftbound: League of Legends' },
-  PW:  { order: 5, name: 'Palworld',  long: 'Palworld',             seg: 'pw',  logo: 'Palworld' },
-  DM:  { order: 6, name: 'Digimon',   long: 'Digimon',              seg: 'dm',  logo: 'Digimon Card Game' },
-  // No logo image on the site for these yet: logo null keeps them out of the logo strip rule.
-  LC:  { order: 7, name: 'Lorcana',     long: 'Disney Lorcana',                 seg: 'lc',  logo: null },
-  PKM: { order: 8, name: 'Pokémon',     long: 'Pokémon',                        seg: 'pkm', logo: null },
-  YGO: { order: 9, name: 'Yu-Gi-Oh!',   long: 'Yu-Gi-Oh!',                      seg: 'ygo', logo: null },
-  UA:  { order: 10, name: 'Union Arena', long: 'Union Arena',                   seg: 'ua',  logo: null },
-  DB:  { order: 11, name: 'Dragon Ball', long: 'Dragon Ball Super Fusion World', seg: 'db',  logo: null },
+  OP:  { order: 1, name: 'One Piece', long: 'One Piece',            seg: 'op' },
+  MTG: { order: 2, name: 'Magic',     long: 'Magic: The Gathering', seg: 'mtg' },
+  GD:  { order: 3, name: 'Gundam',    long: 'Gundam',               seg: 'gd' },
+  RB:  { order: 4, name: 'Riftbound', long: 'Riftbound',            seg: 'rb' },
+  PW:  { order: 5, name: 'Palworld',  long: 'Palworld',             seg: 'pw' },
+  DM:  { order: 6, name: 'Digimon',   long: 'Digimon',              seg: 'dm' },
+  LC:  { order: 7, name: 'Lorcana',     long: 'Disney Lorcana',                 seg: 'lc' },
+  PKM: { order: 8, name: 'Pokémon',     long: 'Pokémon',                        seg: 'pkm' },
+  YGO: { order: 9, name: 'Yu-Gi-Oh!',   long: 'Yu-Gi-Oh!',                      seg: 'ygo' },
+  UA:  { order: 10, name: 'Union Arena', long: 'Union Arena',                   seg: 'ua' },
+  DB:  { order: 11, name: 'Dragon Ball', long: 'Dragon Ball Super Fusion World', seg: 'db' },
 };
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -136,7 +135,6 @@ function liveRows() {
 
 const NAMES = Object.values(GAMES).map((g) => esc(g.name)).join('|');
 const LONGS = Object.values(GAMES).map((g) => esc(g.long)).join('|');
-const LOGOS = Object.values(GAMES).filter((g) => g.logo).map((g) => esc(g.logo)).join('|');
 
 function listWords(names) {
   if (names.length < 2) return names.join('');
@@ -190,14 +188,6 @@ function indexRules(s) {
     { what: 'readout games', n: 1,
       re: /data-n="\d+">\d+<\/div><div class="small">Games · [^<]*<\/div>/g,
       to: () => `data-n="${s.games}">${s.games}</div><div class="small">Games · ${soon.length ? `${soon.map((g) => GAMES[g.game].name).join(', ')} next` : 'all live'}</div>` },
-    { what: 'game logos', n: Object.values(GAMES).filter((g) => g.logo).length,
-      re: new RegExp(`alt="(${LOGOS}) logo" /><span class="st(?: live)?">(?:Live|Prices soon)</span>`, 'g'),
-      to: (_m, logo) => {
-        const code = Object.keys(GAMES).find((k) => GAMES[k].logo === logo);
-        const g = s.by_game.find((x) => x.game === code);
-        if (!g) throw new Error(`${logo} logo is on the page but ${code} has no listed cards in ${STATS}`);
-        return `alt="${logo} logo" /><span class="st${g.live ? ' live">Live' : '">Prices soon'}</span>`;
-      } },
     { what: 'catalog split', n: 1,
       re: /<div class="split-bar"[\s\S]*?<\/ul>/g,
       to: () => split },

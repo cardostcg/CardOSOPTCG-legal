@@ -97,6 +97,8 @@ Gold is used for:
 Gold is not used for section labels, H3s, list bullets, borders on idle controls, or decoration.
 
 - Gain is teal `--gain`, loss is `--loss`. Each always carries a sign and an arrow, never color alone.
+- Error text and destructive actions use `--loss`. Success messages are plain text in `--text`, with no color of their own.
+- Data coding is not interface color: grader tags and card rarity marks may keep their own hues, but only on the tag or the card edge, never on a control.
 - Focus ring: 2px `--focus`, 3px offset. It is neutral so it shows on a gold button.
 - Deleted from both repos: `--link`, `--link-hover`, `--indigo`, `--os-blue`.
 - Binder cover colors (Wada) and spiral game mats are materials on objects. They stay, and they never become interface colors.
@@ -163,6 +165,7 @@ transform: translateY(1px) scale(.985);   /* --t-fast, both ways */
 - One curve: `--ease`.
 - Interface elements move at most 8px.
 - The set pieces keep their choreography and their own durations: the spiral (orbit, fly-in, fling, detail dialog), the binder (hinge, fan) and the scanner viewfinder sweep. The spiral and binder use `--ease`.
+- The web app's loading skeleton shimmer runs a 1.2s loop. It is a progress signal, not a transition, and it stops under reduced motion.
 - Everything honors `prefers-reduced-motion` and the Motion chip.
 
 ## 12. The share image
@@ -188,6 +191,6 @@ A change passes only if these find nothing outside the named exceptions:
 - `--os-blue`, `--link`, `--indigo`
 - `--vermilion` or `#D9381E` outside loss rules
 - A `border-radius` literal that is not a token, `50%`, or a named physical object
-- A transition or animation duration that is not a token, outside the spiral, binder and viewfinder set pieces
+- A transition or animation duration that is not a token, outside the spiral, binder and viewfinder set pieces and the loading shimmer
 
 _Locked 29 Dec 2026._

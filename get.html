@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://cardostcg.com/og-share.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="CardOS TCG: Portfolio Tracker preview" />
+  <meta property="og:image:alt" content="Every card logged. Every dollar tracked. CardOS TCG: Portfolio Tracker, cardostcg.com" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="OP-18 is in the app | CardOS TCG: Portfolio Tracker" />
   <meta name="twitter:description" content="Scan unlimited, free. Sleeved or not, parallels named. Then see what you paid against what it's worth." />
@@ -118,7 +118,8 @@
     .shots { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; max-width: 640px; }
     @media (min-width: 600px) { .shots { grid-template-columns: repeat(2, 1fr); } }
     .shots figure { max-width: 300px; }
-    .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: var(--r-md); }
+    /* Capture spec, CARDOS_PREMIUM_SYSTEM.md section 8: Abyss mat, --r-md, neutral hairline, one 5:6 crop. */
+    .shots img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: top; background: var(--abyss); border: 1px solid var(--hairline-n); border-radius: var(--r-md); }
     .shots figcaption { font: 400 13px/1.6 var(--sans); color: var(--muted); margin-top: 10px; }
     /* proof */
     .stats { grid-template-columns: repeat(2, 1fr); }
