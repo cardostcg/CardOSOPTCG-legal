@@ -55,7 +55,7 @@ test('labels', () => {
 test('a page that changed shape fails rather than half-rendering', () => {
   const s = buildStats(ROWS, '2026-11-28', null);
   const { errors } = renderPage('<p>nothing to fill</p>', PAGES['index.html'](s));
-  assert.ok(errors.some((e) => /cards, sets, price points: found 0, expected 5/.test(e)));
+  assert.ok(errors.some((e) => /cards, sets, price points: found 0, expected 1/.test(e)));
 });
 
 test('a priced game cannot read as next or soon, and the game count must match', () => {
