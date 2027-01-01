@@ -163,10 +163,10 @@ function indexRules(s) {
     '          </ul>',
   ].join('\n');
   const rules = [
-    { what: 'game list in the descriptions and footer', n: 6,
+    { what: 'game list in the descriptions and footer', n: 1,
       re: new RegExp(`the (?:${NAMES})(?:, (?:${NAMES}))*,? and (?:${NAMES}) portfolio tracker`, 'g'),
       to: () => `the ${listWords(brand)} portfolio tracker` },
-    { what: 'cards, sets, price points', n: 5,
+    { what: 'cards, sets, price points', n: 1,
       re: /[\d,]+ cards, [\d,]+ sets, [\d.]+M\+ price points/g,
       to: () => `${fmt(s.cards)} cards, ${fmt(s.sets)} sets, ${pointsLabel(s.price_points)} price points` },
     { what: 'cards across games and sets', n: 2,

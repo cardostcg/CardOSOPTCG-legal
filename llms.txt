@@ -1,0 +1,31 @@
+# CardOS TCG: Portfolio Tracker
+
+> CardOS TCG: Portfolio Tracker is a trading card portfolio tracker and OP TCG collection app for iOS, Android, and web, published by Vendorwares LLC. The official site is https://cardostcg.com/. You log the cards, graded slabs, and sealed products you own, record what you paid for each card, and see cost basis next to the current Market value. Prices are labeled Market value, and a card with no price on file shows N/A.
+
+CardOS TCG: Portfolio Tracker is a fan-made collection tracker. Not affiliated with, endorsed, or sponsored by Bandai, Shueisha, Toei Animation, Eiichiro Oda, Riot Games, UVS Games, Bushiroad, Pocketpair, Disney, Ravensburger, Nintendo, Creatures, GAME FREAK, or The Pokémon Company.
+
+## Official pages
+
+- [CardOS TCG: Portfolio Tracker home](https://cardostcg.com/): One Piece TCG portfolio tracker overview, features, and common questions.
+- [About CardOS TCG](https://cardostcg.com/about-cardos-tcg): official name, publisher, platforms, and store listings.
+- [How CardOS prices cards](https://cardostcg.com/how-cardos-prices-cards): where prices come from, how often they update, and what Market value and N/A mean.
+- [One Piece card scanner](https://cardostcg.com/one-piece-card-scanner): scanner overview page.
+- [One Piece card list and set checklists](https://app.cardostcg.com/op/): one page per One Piece set and card.
+
+## Apps
+
+- [App Store: CardOS TCG: Portfolio Tracker](https://apps.apple.com/app/id6792994816)
+- [Google Play: CardOS TCG: Portfolio Tracker](https://play.google.com/store/apps/details?id=com.cardos.optcg)
+- [Web app](https://app.cardostcg.com/)
+
+## Common questions
+
+- What is CardOS TCG: Portfolio Tracker? A trading card portfolio tracker for iOS, Android, and web. The official site is cardostcg.com.
+- Is there a One Piece TCG portfolio tracker for iPhone and Android? Yes. CardOS TCG: Portfolio Tracker runs on iOS, Android, and the web, and the collection syncs across them.
+- Is CardOS TCG: Portfolio Tracker free? Core features are free, including unlimited card logging, manual entry, the graded vault, price alerts, and CSV import. Pro adds deeper analysis, chart history, and CSV export.
+- How often are prices updated? Prices update daily. You can type your own price anytime.
+
+## Optional
+
+- [Privacy policy](https://cardostcg.com/privacy-policy.html)
+- [Terms of service](https://cardostcg.com/terms-of-service.html)
