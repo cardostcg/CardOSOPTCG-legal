@@ -3,6 +3,9 @@
 // values to app.cardostcg.com, to /get, to Google Play (as the install referrer
 // Play Console reads) and to the App Store (as a campaign token). With no utm_*
 // on the page URL, each link keeps its own labels.
+// AI assistants: a dotted AI host in utm_source, or an AI referrer when utm_source
+// is missing, counts as a campaign named after the host (chatgpt_com). Same rule as
+// app.cardostcg.com. The referrer URL is never kept or forwarded.
 (function (w, d) {
   // App Store Connect provider token (App Analytics > Campaigns). Apple counts
   // ct tokens only when pt is on the link too. Empty until Art adds it.
@@ -10,6 +13,16 @@
   var TOK = /^[A-Za-z0-9_]{1,64}$/;
   var SOURCE = /^[a-z0-9_]{1,64}$/; // same rule app.cardostcg.com applies
   var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  var AI_HOSTS = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com'];
+  // Source name for an exact AI host (a leading www. is ignored), else null.
+  function aiSource(host) {
+    var h = host.replace(/^www\./, '');
+    return AI_HOSTS.indexOf(h) === -1 ? null : h.replace(/\./g, '_');
+  }
+  function referrerSource() {
+    if (!d.referrer) return null;
+    try { return aiSource(new URL(d.referrer).hostname); } catch (e) { return null; }
+  }
   var page = w.location.pathname.indexOf('/get') === 0 ? 'get' : 'landing';
 
   var incoming = {};
@@ -19,6 +32,9 @@
       var v = q.get(k);
       if (v && TOK.test(v)) incoming[k] = v;
     });
+    var src = q.get('utm_source');
+    var ai = src ? aiSource(src) : referrerSource();
+    if (ai) incoming.utm_source = ai;
   } catch (e) {}
   if (!incoming.utm_source || !SOURCE.test(incoming.utm_source)) incoming = {};
   var hasCampaign = !!incoming.utm_source;
